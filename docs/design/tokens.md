@@ -89,6 +89,7 @@ None in this frame. The white card is separated only by a 1px `#dfeaf2` border.
   - Layout: Balance (caption) + amount (amount) top-left; chip icon top-right (≈35px); CARD HOLDER / VALID THRU label-value pairs in two columns (second column at +157px); footer 70px tall with masked card number (heading size) + card-network logo (44 × 30px) on the right.
 - **Section header**: title `text-heading font-semibold text-ink` (Inter) on the left; "See All" link `text-link font-semibold text-ink` right-aligned on the same line.
 - **Buttons**: none visible in this frame.
+- **StatCard** (PL-4, built from this cache only, **no Figma frame**): `src/components/StatCard.tsx`. Reuses the white credit card's look: `bg-white`, `border-divider`, `rounded-card`, `px-card-x py-card-y`, `font-card`, label `text-caption text-muted`, value `text-amount font-bold text-ink`. **Inferred, not measured:** the card's size, the 4px label→value gap, the 16px icon gap and the icon slot. Check against a real stat-card frame before relying on it.
 - **Assets** (chip PNGs, card-network SVGs) were **not** downloaded. They belong to a later card-component ticket.
 
 ## Not in this frame (to fetch later if needed)

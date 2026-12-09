@@ -1,0 +1,41 @@
+/*
+ * BankDash design tokens: the only file allowed to contain hex colours.
+ * Source: Figma "My Cards" (Overview page), node 126:99
+ * https://www.figma.com/design/Fjg7uInsGKsi3HRmLkdAGJ/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=126-99
+ * Full table and notes: docs/design/tokens.md
+ */
+
+@theme {
+  /* Colours: Tailwind's default palette is wiped so only these exist. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #343c6a;
+  --color-muted: #718ebf;
+  --color-divider: #dfeaf2;
+  --color-card-from: #4c49ed;
+  --color-card-to: #0a06f4;
+
+  /* Fonts */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-card: 'Lato', ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale (Figma line-height is "auto", i.e. normal) */
+  --text-caption: 12px;
+  --text-caption--line-height: normal;
+  --text-body: 15px;
+  --text-body--line-height: normal;
+  --text-link: 17px;
+  --text-link--line-height: normal;
+  --text-amount: 20px;
+  --text-amount--line-height: normal;
+  --text-heading: 22px;
+  --text-heading--line-height: normal;
+
+  /* Spacing: default 4px base unit kept; named values measured in Figma */
+  --spacing-card-x: 26px;
+  --spacing-card-y: 24px;
+  --spacing-card-gap: 30px;
+
+  /* Radii */
+  --radius-card: 25px;
+}

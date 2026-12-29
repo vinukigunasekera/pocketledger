@@ -2,6 +2,8 @@
  * BankDash design tokens: the only file allowed to contain hex colours.
  * Source: Figma "My Cards" (Overview page), node 126:99
  * https://www.figma.com/design/Fjg7uInsGKsi3HRmLkdAGJ/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=126-99
+ * PL-5 additions: Sidebar Menu (node 134:630) and Header (node 105:434),
+ * see docs/design/sidebar.md and docs/design/topbar.md
  * Full table and notes: docs/design/tokens.md
  */
 
@@ -14,6 +16,11 @@
   --color-divider: #dfeaf2;
   --color-card-from: #4c49ed;
   --color-card-to: #0a06f4;
+  --color-primary: #2d60ff;
+  --color-nav-idle: #b1b1b1;
+  --color-outline: #e6eff5;
+  --color-surface: #f5f7fa;
+  --color-placeholder: #8ba3cb;
 
   /* Fonts */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -30,12 +37,19 @@
   --text-amount--line-height: normal;
   --text-heading: 22px;
   --text-heading--line-height: normal;
+  --text-nav: 18px;
+  --text-nav--line-height: normal;
+  --text-title: 28px;
+  --text-title--line-height: normal;
 
   /* Spacing: default 4px base unit kept; named values measured in Figma */
   --spacing-card-x: 26px;
   --spacing-card-y: 24px;
   --spacing-card-gap: 30px;
+  --spacing-sidebar: 250px;
+  --spacing-header: 100px;
 
   /* Radii */
   --radius-card: 25px;
+  --radius-indicator: 10px;
 }

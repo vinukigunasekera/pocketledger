@@ -28,3 +28,27 @@ Template for each entry:
 - **Result:** Worked. The skill has 10 steps. The StatCard test followed it: the scope was written down, there was no stat-card summary in the cache, the "no Figma calls" branch built from the white credit card's notes in tokens.md and recorded the inferred values (size, gaps, icon slot) as gaps in tokens.md, it uses existing tokens only, the markup is `<article>` + `<dl>`, and it's exported from `src/components/index.ts`. lint/build/format:check/check:hex pass. 0 Figma calls. The test only covered the cache path, so the fetch → save-summary steps haven't run yet. The agent first put `<dd>` before `<dt>` (logged in agent-mistakes.md).
 - **Borrowed idea:** The scope / completion contract from the plugin's `figma-generate-library` skill ("Scope and Completion Contract": record deliverables and acceptance checks before the first change). It's step 1 of our skill, and step 9 closes it. Also from `figma-design-to-code`: Figma's generated code is a reference to adapt, not code to paste.
 - **Next time I'll change:** Test the skill on a component that has a real cached or fetched frame, so the fetch and save-summary steps get used and the output can be checked against the design. Also ask for a screenshot-based visual check.
+
+- **Ticket:** PL-5: Sidebar navigation
+- **Prompt (verbatim):**
+
+  ```text
+  Read ticket PL-5 below. Plan only first, do not implement yet. Use the figma-to-component skill.
+
+  Description: As a user, I can move between Overview, Transactions, Accounts, Investments, Credit Cards, Loans, Services and Settings from a sidebar.
+  Acceptance criteria
+  ☐ Sidebar and top bar match the design closely at 1440px.
+  ☐ Each nav item routes to a page; pages other than Overview and Transactions show a “Coming
+  soon” placeholder.
+  ☐ The active nav item is highlighted, and keyboard navigation works.
+  ☐ Below 768px the sidebar collapses behind a menu button.
+  ☐ Built using your PL-4 skill; the PR shows the prompt you used.
+  Frames:
+  Sidebar: https://www.figma.com/design/Fjg7uInsGKsi3HRmLkdAGJ/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=134-630&t=MhrWVLVkY976RLML-4
+  Topbar: https://www.figma.com/design/Fjg7uInsGKsi3HRmLkdAGJ/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=105-434&t=MhrWVLVkY976RLML-4
+  Budget: 2 calls total (one per frame). Cache both in docs/design/ and log them
+  ```
+
+  Follow-ups: "yes, install it and take the screenshots" (Playwright visual check) and "Review your changes against the acceptance criteria of PL-5. List anything missing, risky, or that you're unsure about. Be critical."
+- **Result:** Worked, with one budget overrun agreed in advance. The skill ran twice (Sidebar, TopBar). Deviation from the skill's order: both frames were fetched during planning, and the scope contracts were only written at build time (step 1 says before reading anything). The ticket's "2 calls" didn't include `create_session`, which the Figma MCP requires, so the user OK'd 3 calls (total 6). Both frames are cached (`sidebar.md`, `topbar.md`). Decisions asked during planning: PL-4 merged before branching; assets downloaded from Figma into `src/assets/` with `*.svg` (and binary files) excluded from `check:hex`; logo text stays "PocketLedger" (Inter 800 instead of Mont Heavy; later cut to 22px to fit). The nav icons are drawn as CSS masks filled with `currentColor`, so idle and active colours come from tokens and the SVGs stay unedited. New tokens: primary, nav-idle, outline, surface, placeholder, text-nav/title, sidebar/header sizes, radius-indicator. lint/build/format:check/check:hex pass. Visual check with Playwright (installed in a scratch folder, not the project) at 1440, 768 and 375px: positions match the Figma nodes to within 1px (sidebar 250, first item y 114, title x 290, search/settings/notifications/avatar x 890/1175/1255/1340). It caught two bugs that lint and build missed: the logo text was cut off (now 22px) and the focus ring didn't show (`outline-none` in Tailwind v4). All 8 routes, the active state, Tab/Enter, and the mobile drawer (Escape, overlay, link click, focus return) were tested.
+- **Next time I'll change:** Count `create_session` in the ticket's Figma budget. Ask for the frame that contains a whole screen (e.g. the full Overview at 1440) when the layout around the components matters; the page background and content padding still aren't in any cached frame.

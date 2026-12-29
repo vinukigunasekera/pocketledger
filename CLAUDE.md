@@ -15,7 +15,7 @@ PocketLedger is a personal finance dashboard SPA. Early stage: only the app shel
 ## Stack
 
 - Vite 8, React 19, TypeScript `~6.0.3` (pinned: typescript-eslint does not support TS 7)
-- Tailwind CSS v4 via `@tailwindcss/vite`; no `tailwind.config.js`. Design tokens live in the `@theme` block in `src/theme.css` (default colour palette wiped; documented in `docs/design/tokens.md`). **No hex/rgb values anywhere else**: use token utilities and opacity modifiers (`text-white/70`).
+- Tailwind CSS v4 via `@tailwindcss/vite`; no `tailwind.config.js`. Design tokens live in the `@theme` block in `src/theme.css` (default colour palette wiped; documented in `docs/design/tokens.md`). **No hex/rgb values anywhere else**: use token utilities and opacity modifiers (`text-white/70`). Exception: SVG files downloaded from Figma into `src/assets/` keep their fills (left unedited).
 - Fonts self-hosted via Fontsource: Inter (`font-sans`, variable) and Lato (`font-card`, 400/700; Lato has no 600, so use `font-bold`)
 - React Router v7 data router (`createBrowserRouter`), imported from `react-router`, not `react-router-dom`
 - ESLint flat config + Prettier (`eslint-config-prettier` must stay last in `eslint.config.js`)
@@ -50,7 +50,7 @@ npm run dev           # Vite dev server
 npm run lint          # ESLint
 npm run build         # tsc -b type-check, then vite build -> dist/
 npm run format:check  # Prettier check (npm run format to fix)
-npm run check:hex     # fails on hex/rgb()/hsl()/oklch() etc. in src/ or index.html outside src/theme.css
+npm run check:hex     # fails on hex/rgb()/hsl()/oklch() etc. in src/ or index.html outside src/theme.css, *.svg and binary files
 ```
 
 No test runner yet: `lint`, `build`, `format:check`, and `check:hex` must pass before a PR.

@@ -1,8 +1,10 @@
-# Design tokens (PL-3)
+# Design tokens (PL-3, extended in PL-5)
 
 **Source:** Figma frame "My Cards" on the Overview page, node `126:99`
 <https://www.figma.com/design/Fjg7uInsGKsi3HRmLkdAGJ/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=126-99>
 Read on 2026-12-07 with `get_design_context` (see [figma-usage.md](figma-usage.md)).
+
+**PL-5 additions:** Sidebar Menu (node `134:630`, [sidebar.md](sidebar.md)) and Header (node `105:434`, [topbar.md](topbar.md)), read on 2026-12-09. Rows marked *PL-5* below come from those frames.
 
 **Code:** `src/theme.css` (Tailwind v4 `@theme` block). This is the only file allowed to contain hex values.
 
@@ -27,6 +29,13 @@ Tailwind's default palette is removed (`--color-*: initial`), so only these colo
 | Border/divider: white card border and footer     | `--color-divider`   | `border-divider`                  | `#dfeaf2` |
 | Blue card gradient start (2.6%)                  | `--color-card-from` | `from-card-from`                  | `#4c49ed` |
 | Blue card gradient end (101.2%)                  | `--color-card-to`   | `to-card-to`                      | `#0a06f4` |
+| *PL-5* Active nav item + bar (style "Primary 3") | `--color-primary`   | `text-primary`, `bg-primary`      | `#2d60ff` |
+| *PL-5* Inactive nav icon + label                 | `--color-nav-idle`  | `text-nav-idle`                   | `#b1b1b1` |
+| *PL-5* Sidebar right border, top-bar bottom border | `--color-outline` | `border-outline`                  | `#e6eff5` |
+| *PL-5* Search pill background                    | `--color-surface`   | `bg-surface`                      | `#f5f7fa` |
+| *PL-5* Search placeholder text                   | `--color-placeholder` | `placeholder:text-placeholder`  | `#8ba3cb` |
+
+*PL-5:* the file also has the style "Secondery" `#fe5c73`. It's used only inside the notification SVG, so it isn't tokenised. Note that `outline` (`#e6eff5`, shell borders) and `divider` (`#dfeaf2`, card borders) are two different greys in the design.
 
 Opacity variants, so no extra hex values are needed:
 
@@ -38,7 +47,7 @@ Opacity variants, so no extra hex values are needed:
 
 | Family | Used for                                      | Weights in design      | CSS variable  | Utility     | Package                     |
 | ------ | --------------------------------------------- | ---------------------- | ------------- | ----------- | --------------------------- |
-| Inter  | Section titles ("My Cards"), "See All" link   | Semi Bold 600          | `--font-sans` | `font-sans` | `@fontsource-variable/inter` |
+| Inter  | Section titles ("My Cards"), "See All" link; *PL-5* nav labels, page title, search | Semi Bold 600; *PL-5* Medium 500, Regular 400 | `--font-sans` | `font-sans` | `@fontsource-variable/inter` |
 | Lato   | Everything inside the cards                   | Regular 400, Semibold 600 | `--font-card` | `font-card` | `@fontsource/lato` (400, 700) |
 
 **⚠ Lato Semibold (600) is not available.** Lato on Google Fonts and Fontsource only ships 100/300/400/700/900.
@@ -56,6 +65,10 @@ Line height for every style is Figma "auto" (`leading-[normal]`), stored as `nor
 | `--text-link`     | `text-link`    | 17px | "See All" (Inter 600, right-aligned)                           |
 | `--text-amount`   | `text-amount`  | 20px | Balance amount "$5,756" (Lato 600→700)                          |
 | `--text-heading`  | `text-heading` | 22px | Section title "My Cards" (Inter 600, named style "Heading two Semibold 22p"); card number (Lato 600→700) |
+| `--text-nav`      | `text-nav`     | 18px | *PL-5* Sidebar labels (Inter 500, style "Heading three medium 18p") |
+| `--text-title`    | `text-title`   | 28px | *PL-5* Top-bar page title (Inter 600, style "Heading one Semibold 28p") |
+
+*PL-5:* the logo text is 25px Mont Heavy in the design. It's built with `text-heading` (22px) Inter 800, because "PocketLedger" at 25px is wider than the 250px sidebar (it ran 5px past the border; at 22px it ends 16px inside). The search placeholder uses the existing `text-body` (15px, Inter 400). The inactive-nav colour is `nav-idle`, not `nav`, so that `text-nav` (18px size) and the colour don't share one utility name (the same clash as in PL-3; see agent-mistakes.md).
 
 Tailwind's default text sizes (`text-xs` … `text-9xl`) are still available, but use the tokens above for BankDash UI.
 
@@ -68,6 +81,10 @@ The default 4px base unit (`--spacing: 0.25rem`) is kept, so `p-4` = 16px etc. N
 | `--spacing-card-x`   | `px-card-x`             | 26px  | Card left edge → text left edge (290 → 316)          |
 | `--spacing-card-y`   | `pt-card-y`             | 24px  | Card top → "Balance" label top (172 → 196)           |
 | `--spacing-card-gap` | `gap-card-gap`          | 30px  | Gap between the two cards (640 → 670)                |
+| `--spacing-sidebar`  | `w-sidebar`, `md:pl-sidebar` | 250px | *PL-5* Sidebar width (border at x 249)          |
+| `--spacing-header`   | `h-header`              | 100px | *PL-5* Top-bar height                               |
+
+*PL-5, not tokenised (on the default 4px scale):* nav item 60px tall (`h-15`) on a 64px pitch (`gap-1`), icon x≈44 (`pl-11`), icon → label 26px, first item 14px below the header band, top bar 40px side padding (`px-10`), 30px gaps between search / buttons, 25px gap to the avatar.
 
 Other measurements (inferred, not tokenised): section title top → cards top 47px (≈20px gap below the title text); card footer strip 70px tall with text ≈20px from its top.
 
@@ -76,6 +93,9 @@ Other measurements (inferred, not tokenised): section title top → cards top 47
 | Token           | Utility        | Value | Seen on                                     |
 | --------------- | -------------- | ----- | ------------------------------------------- |
 | `--radius-card` | `rounded-card` | 25px  | Both cards; footer strip uses bottom corners only (`rounded-b-card`) |
+| `--radius-indicator` | `rounded-r-indicator` | 10px | *PL-5* Active nav bar (6 × 60px), right corners only |
+
+The search pill's radius is 40px on a 50px-tall pill, which renders the same as `rounded-full`.
 
 ## Shadows
 
@@ -90,13 +110,16 @@ None in this frame. The white card is separated only by a 1px `#dfeaf2` border.
 - **Section header**: title `text-heading font-semibold text-ink` (Inter) on the left; "See All" link `text-link font-semibold text-ink` right-aligned on the same line.
 - **Buttons**: none visible in this frame.
 - **StatCard** (PL-4, built from this cache only, **no Figma frame**): `src/components/StatCard.tsx`. Reuses the white credit card's look: `bg-white`, `border-divider`, `rounded-card`, `px-card-x py-card-y`, `font-card`, label `text-caption text-muted`, value `text-amount font-bold text-ink`. **Inferred, not measured:** the card's size, the 4px label→value gap, the 16px icon gap and the icon slot. Check against a real stat-card frame before relying on it.
+- **Sidebar** and **TopBar** (*PL-5*): see [sidebar.md](sidebar.md) and [topbar.md](topbar.md).
 - **Assets** (chip PNGs, card-network SVGs) were **not** downloaded. They belong to a later card-component ticket.
 
 ## Not in this frame (to fetch later if needed)
 
-Page background colour, the primary "brand" blue used for buttons and active nav, sidebar and top-bar styles, shadows, chart colours, and success/danger colours. ### App-shell placeholders (not from Figma)
+Page background colour (the main content area isn't in the PL-5 frames either), button styles, shadows, chart colours, and success/danger colours. *PL-5 found:* primary blue (`#2d60ff`, seen on active nav, buttons not confirmed), sidebar and top-bar styles.
 
-The app shell had to change once the default palette was removed. These choices are **placeholders**, not design values. The user confirmed on 2026-12-07 to keep them until a frame with the page shell is read:
+### App-shell placeholders (not from Figma)
+
+The app shell had to change once the default palette was removed. These choices are **placeholders**, not design values. The user confirmed on 2026-12-07 to keep them until a frame with the page shell is read. *PL-5 replaced the header, logo and page-title rows with the Sidebar/TopBar from Figma;* only the page background and body text colour remain placeholders:
 
 | Where                                    | Placeholder                         | Was                     |
 | ---------------------------------------- | ----------------------------------- | ----------------------- |

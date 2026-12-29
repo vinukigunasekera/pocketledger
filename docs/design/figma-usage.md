@@ -5,3 +5,6 @@
 | 2026-12-07 | PL-1 | n/a | Verify Figma MCP connection (whoami) | 1 | 1 |
 | 2026-12-07 | PL-3 | My Cards, node 126:99 | `create_session` (required by the Figma MCP before any file read) | 1 | 2 |
 | 2026-12-07 | PL-3 | [My Cards, node 126:99](https://www.figma.com/design/Fjg7uInsGKsi3HRmLkdAGJ/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=126-99) | `get_design_context`: extract colours, type, spacing, radii, fonts → tokens.md, my-cards.md | 1 | 3 |
+| 2026-12-09 | PL-5 | n/a (file Fjg7uInsGKsi3HRmLkdAGJ) | `create_session` (required before file reads; shared by both PL-5 frames) | 1 | 4 |
+| 2026-12-09 | PL-5 | [Sidebar Menu, node 134:630](https://www.figma.com/design/Fjg7uInsGKsi3HRmLkdAGJ/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=134-630) | `get_design_context`: sidebar layout, nav states, icons → sidebar.md | 1 | 5 |
+| 2026-12-09 | PL-5 | [Header, node 105:434](https://www.figma.com/design/Fjg7uInsGKsi3HRmLkdAGJ/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=105-434) | `get_design_context`: top bar layout, logo, search, buttons, avatar → topbar.md | 1 | 6 |

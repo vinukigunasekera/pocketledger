@@ -2,6 +2,7 @@ import { useId } from 'react'
 import nextButton from '../assets/overview/next-button.svg'
 import send from '../assets/overview/send.svg'
 import type { Recipient } from '../data/overview.ts'
+import { focusRing } from './focusRing.ts'
 import SectionHeader from './SectionHeader.tsx'
 
 type QuickTransferProps = {
@@ -9,9 +10,6 @@ type QuickTransferProps = {
   recipients: Recipient[]
   defaultAmount: number
 }
-
-const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
 /** Send and the next button are visual only until transfers exist. */
 export default function QuickTransfer({

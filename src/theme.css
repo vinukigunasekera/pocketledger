@@ -6,6 +6,8 @@
  * see docs/design/sidebar.md and docs/design/topbar.md
  * PL-6 additions: Quick Transfer (node 105:386) and Recent Transaction (node 126:98),
  * see docs/design/quick-transfer.md and docs/design/recent-transaction.md
+ * PL-7 addition: navy, from the transactions table (node 150:516),
+ * see docs/design/transactions-table.md
  * Full table and notes: docs/design/tokens.md
  */
 
@@ -28,6 +30,14 @@
   --color-danger: #ff4b4a;
   --color-field: #edf1f7;
   --color-action: #1814f3;
+  --color-navy: #123288;
+
+  /* System colours, for `forced-colors:` (high-contrast mode) styles only */
+  --color-system-canvas: Canvas;
+  --color-system-text: CanvasText;
+  --color-system-disabled: GrayText;
+  --color-system-highlight: Highlight;
+  --color-system-highlight-text: HighlightText;
 
   /* Fonts */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;

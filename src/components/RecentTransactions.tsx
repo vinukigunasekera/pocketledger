@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { Transaction } from '../data/overview.ts'
-import { formatCurrency, formatDate } from '../format.ts'
+import { formatDate } from '../format.ts'
+import Amount from './Amount.tsx'
 import SectionHeader from './SectionHeader.tsx'
 
 type RecentTransactionsProps = {
@@ -37,12 +38,8 @@ export default function RecentTransactions({
                 {formatDate(date)}
               </time>
             </div>
-            <p
-              className={`ml-auto shrink-0 pl-2 text-item font-medium ${
-                amount < 0 ? 'text-danger' : 'text-success'
-              }`}
-            >
-              {formatCurrency(amount, { signed: true })}
+            <p className="ml-auto shrink-0 pl-2">
+              <Amount value={amount} />
             </p>
           </li>
         ))}

@@ -28,3 +28,25 @@ const longDate = new Intl.DateTimeFormat('en-GB', {
 export function formatDate(isoDate: string) {
   return longDate.format(new Date(isoDate))
 }
+
+const shortDateTime = new Intl.DateTimeFormat('en-US', {
+  day: 'numeric',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: true,
+  timeZone: 'UTC',
+})
+
+/** "2021-01-28T00:30Z" → "28 Jan, 12.30 AM" */
+export function formatDateTime(isoDateTime: string) {
+  const parts = shortDateTime.formatToParts(new Date(isoDateTime))
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value
+  return `${get('day')} ${get('month')}, ${get('hour')}.${get('minute')} ${get('dayPeriod')}`
+}
+
+/** "12548796" → "#" followed by the number */
+export function formatTransactionId(transactionId: string) {
+  return `#${transactionId}`
+}

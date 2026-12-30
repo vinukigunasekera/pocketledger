@@ -21,6 +21,26 @@ Full list in [tokens.md](tokens.md). Used here: `ink`, `muted`, `divider`, `whit
 - **SectionHeader** (title + "See All" link). Built in PL-6: `src/components/SectionHeader.tsx`.
 - Original assets: chip image (PNG, 2 colourways) and card-network logo (SVG, 2 colourways). **Never downloaded.**
 
+## Mobile (below 640px)
+
+**Measured by hand in the Figma mobile frame by the user** on 2026-12-30 for PL-6. **0 Figma calls** (not fetched via MCP; node ID unknown).
+
+- Cards sit in one horizontal row that scrolls sideways. The first is almost fully visible and the second peeks in from the right edge.
+- Card 265 × 170px, 20px gap.
+
+**Chosen by the agent to make 265 × 170px work, not Figma measurements.** The desktop contents need about 292 × 209px. `CreditCard` applies these as `max-sm:` styles only:
+
+| Part                   | From 640px | Below 640px        |
+| ---------------------- | ---------- | ------------------ |
+| Card number text       | 22px       | 17px (`text-link`) |
+| Side padding           | 26px       | 20px               |
+| Top padding            | 24px       | 18px               |
+| Balance row height     | 67px       | 53px               |
+| "Card holder" column   | 157px      | 135px              |
+| Bottom strip height    | 70px       | 50px               |
+
+From 640 to 1023px the row also scrolls, with the desktop card (350 × 235px, 30px gap). That range is **not from Figma** either. From 1024px the cards are a two-column grid.
+
 ## PL-6 build notes (not from Figma)
 
 - The chip (`CardChip.tsx`) and network logo (`CardNetworkLogo.tsx`) are **simplified stand-ins** drawn as inline SVG in `currentColor`, **not the original assets**. The user chose this to avoid another Figma call.

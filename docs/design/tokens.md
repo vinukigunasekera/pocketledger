@@ -122,7 +122,7 @@ None in node 126:99. The white card is separated only by a 1px `#dfeaf2` border.
 
 | Token               | Utility | Value          | Used for                                                       |
 | ------------------- | ------- | -------------- | -------------------------------------------------------------- |
-| `--breakpoint-wide` | `wide:` | 90rem (1440px) | *PL-6* Overview's two-column rows; sections stack below this. The design only shows 1440px. |
+| `--breakpoint-wide` | `wide:` | 90rem (1440px) | *PL-6* Overview's two-column rows; sections stack below this (**not from Figma**: only the 1440px frames are cached). A mobile design also exists; for My Cards see [my-cards.md](my-cards.md). |
 
 ## Components seen (notes for later tickets)
 

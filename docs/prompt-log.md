@@ -52,3 +52,26 @@ Template for each entry:
   Follow-ups: "yes, install it and take the screenshots" (Playwright visual check) and "Review your changes against the acceptance criteria of PL-5. List anything missing, risky, or that you're unsure about. Be critical."
 - **Result:** Worked, with one budget overrun agreed in advance. The skill ran twice (Sidebar, TopBar). Deviation from the skill's order: both frames were fetched during planning, and the scope contracts were only written at build time (step 1 says before reading anything). The ticket's "2 calls" didn't include `create_session`, which the Figma MCP requires, so the user OK'd 3 calls (total 6). Both frames are cached (`sidebar.md`, `topbar.md`). Decisions asked during planning: PL-4 merged before branching; assets downloaded from Figma into `src/assets/` with `*.svg` (and binary files) excluded from `check:hex`; logo text stays "PocketLedger" (Inter 800 instead of Mont Heavy; later cut to 22px to fit). The nav icons are drawn as CSS masks filled with `currentColor`, so idle and active colours come from tokens and the SVGs stay unedited. New tokens: primary, nav-idle, outline, surface, placeholder, text-nav/title, sidebar/header sizes, radius-indicator. lint/build/format:check/check:hex pass. Visual check with Playwright (installed in a scratch folder, not the project) at 1440, 768 and 375px: positions match the Figma nodes to within 1px (sidebar 250, first item y 114, title x 290, search/settings/notifications/avatar x 890/1175/1255/1340). It caught two bugs that lint and build missed: the logo text was cut off (now 22px) and the focus ring didn't show (`outline-none` in Tailwind v4). All 8 routes, the active state, Tab/Enter, and the mobile drawer (Escape, overlay, link click, focus return) were tested.
 - **Next time I'll change:** Count `create_session` in the ticket's Figma budget. Ask for the frame that contains a whole screen (e.g. the full Overview at 1440) when the layout around the components matters; the page background and content padding still aren't in any cached frame.
+
+- **Ticket:** PL-6: Build the Overview page with static data
+- **Prompt (verbatim, frame links shortened to node IDs):**
+
+  ```text
+  Read ticket PL-6 below. Plan only first. Use the figma-to-component skill.
+
+  PL-6: Build the Overview page with static data.
+  Acceptance criteria:
+  - Card widgets, Recent Transactions and Quick Transfer are separate reusable components.
+  - Data comes from a typed static file src/data/overview.ts, not hard-coded in JSX.
+  - Chart areas show labelled placeholders sized like the design (charts come in Part 2).
+  - Your plan splits the page into components before writing code.
+  - You review your own work against these criteria and fix what you find.
+
+  Frames: 126:99, 105:386, 126:98
+  Note: The My Cards frame contains two credit cards with different styles. Build ONE reusable CreditCard component with a variant prop (e.g. "dark" | "light") instead of two separate components. Quick Transfer avatars are masked photos in the design. Use simple placeholder avatars (initials or a generic icon) from src/data/overview.ts, not external image URLs. Avoid hard coded values, put such values in src/data/overview.ts as typed data, not in JSX.
+  Budget: 3 Figma calls total. Cache and log each one. Reuse existing components such as StatCard where possible.
+  ```
+
+  Answers during planning: no extra Figma calls; chart sizes and the page background (`#F5F7FA`) measured by hand by the user; chip and network logo drawn as simplified inline SVG; StatCard removed from Overview.
+- **Result:** Worked, within budget: 3 Figma calls (create_session + 2 × get_design_context; total 9). My Cards came from the cache. The two frames were fetched during planning, so their summaries were held in the plan file and written to `docs/design/` as the first build step. StatCard isn't reused because no frame has a stat tile; the file stays. lint/build/format:check/check:hex pass. Playwright (scratch folder, not the project) at 1440, 1920, 1024, 768, 375 and 320px: at 1440 every section card matches its Figma or measured size and position to within 1px, nothing scrolls sideways, and all controls show a focus ring. The self-review found two visual bugs (see agent-mistakes.md). Known gaps: sample card holder/expiry/number values, stand-in chip and logo, inferred row gap, Send and next button are visual only, and the design's green amounts and muted text have low contrast.
+- **Next time I'll change:** Save every visible text value when caching a frame: the My Cards summary had only the balance. Include the chart frames, or their sizes, in the ticket.

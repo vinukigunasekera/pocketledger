@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-PocketLedger is a personal finance dashboard SPA. Early stage: only the app shell and placeholder pages exist.
+PocketLedger is a personal finance dashboard SPA. Early stage: the app shell and the Overview page (static data, chart placeholders) exist; other pages are placeholders.
 
 ## Rules
 
@@ -26,7 +26,9 @@ PocketLedger is a personal finance dashboard SPA. Early stage: only the app shel
 src/main.tsx      route definitions; App is the root layout route
 src/App.tsx       layout: header/nav + <Outlet />
 src/pages/        one component per route; register new pages as children in main.tsx
-src/components/   shared UI (create when first needed)
+src/components/   shared UI, exported from index.ts
+src/data/         typed static page data (no hard-coded values in JSX)
+src/format.ts     currency and date formatting
 src/index.css     Tailwind entry: imports tailwindcss, theme.css, fonts
 src/theme.css     design tokens (@theme), the only file with hex values
 public/           static assets

@@ -4,6 +4,8 @@
  * https://www.figma.com/design/Fjg7uInsGKsi3HRmLkdAGJ/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=126-99
  * PL-5 additions: Sidebar Menu (node 134:630) and Header (node 105:434),
  * see docs/design/sidebar.md and docs/design/topbar.md
+ * PL-6 additions: Quick Transfer (node 105:386) and Recent Transaction (node 126:98),
+ * see docs/design/quick-transfer.md and docs/design/recent-transaction.md
  * Full table and notes: docs/design/tokens.md
  */
 
@@ -21,6 +23,11 @@
   --color-outline: #e6eff5;
   --color-surface: #f5f7fa;
   --color-placeholder: #8ba3cb;
+  --color-strong: #232323;
+  --color-success: #41d4a8;
+  --color-danger: #ff4b4a;
+  --color-field: #edf1f7;
+  --color-action: #1814f3;
 
   /* Fonts */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -31,6 +38,8 @@
   --text-caption--line-height: normal;
   --text-body: 15px;
   --text-body--line-height: normal;
+  --text-item: 16px;
+  --text-item--line-height: normal;
   --text-link: 17px;
   --text-link--line-height: normal;
   --text-amount: 20px;
@@ -48,8 +57,17 @@
   --spacing-card-gap: 30px;
   --spacing-sidebar: 250px;
   --spacing-header: 100px;
+  --spacing-section-gap: 23px;
+  --spacing-chart-tall: 322px;
+  --spacing-chart-short: 276px;
 
   /* Radii */
   --radius-card: 25px;
   --radius-indicator: 10px;
+
+  /* Shadows */
+  --shadow-button: 4px 4px 18px -2px #e7e4e8cc;
+
+  /* Breakpoints: 1440px, the design width (rem so it sorts with Tailwind's defaults) */
+  --breakpoint-wide: 90rem;
 }

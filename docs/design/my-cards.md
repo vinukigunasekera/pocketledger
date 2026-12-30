@@ -17,6 +17,12 @@ Full list in [tokens.md](tokens.md). Used here: `ink`, `muted`, `divider`, `whit
 
 ## Components
 
-- **CreditCard** (blue gradient variant + white bordered variant): see the notes in tokens.md.
-- **SectionHeader** (title + "See All" link).
-- Assets: chip image (PNG, 2 colourways) and card-network logo (SVG, 2 colourways). Not downloaded yet.
+- **CreditCard** (blue gradient variant + white bordered variant): see the notes in tokens.md. Built in PL-6 as one component with `variant: 'dark' | 'light'`: `src/components/CreditCard.tsx`.
+- **SectionHeader** (title + "See All" link). Built in PL-6: `src/components/SectionHeader.tsx`.
+- Original assets: chip image (PNG, 2 colourways) and card-network logo (SVG, 2 colourways). **Never downloaded.**
+
+## PL-6 build notes (not from Figma)
+
+- The chip (`CardChip.tsx`) and network logo (`CardNetworkLogo.tsx`) are **simplified stand-ins** drawn as inline SVG in `currentColor`, **not the original assets**. The user chose this to avoid another Figma call.
+- Only the "$5,756" balance was recorded above. Card holder, expiry and card numbers in `src/data/overview.ts` are made-up sample values, and so is the second card's balance (same figure reused).
+- "See All" ends at the card edge (x 1020). In Figma it ends at x 1013.

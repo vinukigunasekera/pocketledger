@@ -58,7 +58,7 @@ export default function App() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-surface font-sans text-ink">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-body focus:outline-2 focus:outline-primary"
@@ -95,7 +95,7 @@ export default function App() {
           id="main"
           tabIndex={-1}
           inert={drawerOpen}
-          className="px-4 py-6 outline-none md:px-10 md:py-8"
+          className="px-4 py-6 outline-none md:px-10 md:pt-[25px] md:pb-8"
         >
           <Outlet />
         </main>

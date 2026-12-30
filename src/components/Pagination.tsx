@@ -1,6 +1,6 @@
 import chevron from '../assets/transactions/chevron.svg'
 import { focusRing } from './focusRing.ts'
-import NavIcon from './NavIcon.tsx'
+import IconMask from './IconMask.tsx'
 
 type PaginationProps = {
   /** Accessible name of the navigation. */
@@ -16,7 +16,7 @@ const step = `flex h-10 items-center gap-[7px] rounded-sm aria-disabled:cursor-n
 function Chevron({ turn }: { turn: string }) {
   return (
     <span className="flex h-3 w-1.5 items-center justify-center">
-      <NavIcon
+      <IconMask
         pieces={[{ src: chevron, inset: '-11.79% -5.89% -23.57%' }]}
         size={`h-1.5 w-3 ${turn}`}
       />

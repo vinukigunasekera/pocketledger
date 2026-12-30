@@ -6,7 +6,7 @@ export type IconPiece = {
   inset?: string
 }
 
-type NavIconProps = {
+type IconMaskProps = {
   pieces: IconPiece[]
   /** Size (and rotation) utilities; the default is the sidebar's 25px. */
   size?: string
@@ -16,10 +16,10 @@ type NavIconProps = {
  * Draws the Figma icon files as CSS masks filled with `currentColor`, so the icon takes the
  * colour of the text around it (e.g. a link's idle grey or active blue) without editing the downloaded SVGs.
  */
-export default function NavIcon({
+export default function IconMask({
   pieces,
   size = 'size-[25px]',
-}: NavIconProps) {
+}: IconMaskProps) {
   return (
     <span aria-hidden="true" className={`relative block shrink-0 ${size}`}>
       {pieces.map(({ src, inset = '0' }) => {

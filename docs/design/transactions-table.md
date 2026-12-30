@@ -49,7 +49,7 @@ Every row has transaction ID #12548796 and card "1234 \*\*\*\*".
 ## Components
 
 - **TransactionTable** (from 1280px), **TransactionList** (below), **Tabs**, **Amount**, **DirectionIcon**, **DownloadButton**. Built in PL-7 in `src/components/`.
-- Assets in `src/assets/transactions/`: `arrow-up.svg`, `arrow-down.svg`. Rows 3 to 5 use the same drawings, so they were not saved again. They are drawn as masks through `NavIcon`, so their colour comes from `text-muted`.
+- Assets in `src/assets/transactions/`: `arrow-up.svg`, `arrow-down.svg`. Rows 3 to 5 use the same drawings, so they were not saved again. They are drawn as masks through `IconMask`, so their colour comes from `text-muted`.
 
 ## PL-7 build notes (not from Figma)
 

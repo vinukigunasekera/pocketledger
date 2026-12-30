@@ -1,4 +1,4 @@
-# Design tokens (PL-3, extended in PL-5 and PL-6)
+# Design tokens (PL-3, extended in PL-5, PL-6 and PL-7)
 
 **Source:** Figma frame "My Cards" on the Overview page, node `126:99`
 <https://www.figma.com/design/Fjg7uInsGKsi3HRmLkdAGJ/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=126-99>
@@ -7,6 +7,8 @@ Read on 2026-12-07 with `get_design_context` (see [figma-usage.md](figma-usage.m
 **PL-5 additions:** Sidebar Menu (node `134:630`, [sidebar.md](sidebar.md)) and Header (node `105:434`, [topbar.md](topbar.md)), read on 2026-12-09. Rows marked *PL-5* below come from those frames.
 
 **PL-6 additions:** Quick Transfer (node `105:386`, [quick-transfer.md](quick-transfer.md)) and Recent Transaction (node `126:98`, [recent-transaction.md](recent-transaction.md)), read on 2026-12-30. Chart card sizes and the page background were **measured by hand in Figma by the user** (0 Figma calls), see [overview-charts.md](overview-charts.md). Rows marked *PL-6* below.
+
+**PL-7 addition:** `navy`, from the transactions table (node `150:516`, [transactions-table.md](transactions-table.md)), read on 2026-12-30. The pagination (node `105:426`, [pagination.md](pagination.md)) needed no new tokens.
 
 **Code:** `src/theme.css` (Tailwind v4 `@theme` block). This is the only file allowed to contain hex values.
 
@@ -41,6 +43,13 @@ Tailwind's default palette is removed (`--color-*: initial`), so only these colo
 | *PL-6* Money out (`126:98`)                      | `--color-danger`    | `text-danger`                     | `#ff4b4a` |
 | *PL-6* Amount pill (`105:386`)                   | `--color-field`     | `bg-field`                        | `#edf1f7` |
 | *PL-6* Send button (`105:386`)                   | `--color-action`    | `bg-action`                       | `#1814f3` |
+| *PL-7* Download button text and border (`150:516`) | `--color-navy`    | `text-navy`, `border-navy`        | `#123288` |
+
+*PL-7, why `navy` was added:* no existing token is close. The nearest is `ink` `#343c6a` (colour difference ΔE76 26.5, a visibly greyer blue), then `primary` `#2d60ff` (43). The design uses navy on 4 of the 5 Download buttons.
+
+*PL-7, colours **not** added* because an existing token is nearly the same: tab divider `#ebeef2` → `field` (ΔE 1.5); table row lines `#f2f4f7` → `surface` (ΔE 1.0). The table's amounts are `#16dbaa` / `#fe5c73`; the user chose to keep `success` / `danger` so both pages match.
+
+*PL-7, system colours:* `system-canvas`, `system-text`, `system-disabled`, `system-highlight` and `system-highlight-text` are the browser's own colour keywords (`Canvas`, `CanvasText`, …), not Figma values. Use them only with `forced-colors:`, for things high-contrast mode would hide: masked icons, the selected tab and the current page.
 
 *PL-6:* the main content area is `bg-surface`: in Figma a `#F5F7FA` layer sits on top of the white Main Dashboard frame. The sidebar and top bar stay white. The initials avatars use `bg-primary/10` + `text-primary`, which is **not from Figma** (the design has photos).
 
@@ -142,6 +151,7 @@ None in node 126:99. The white card is separated only by a 1px `#dfeaf2` border.
 - **StatCard** (PL-4, built from this cache only, **no Figma frame**): `src/components/StatCard.tsx`. Reuses the white credit card's look: `bg-white`, `border-divider`, `rounded-card`, `px-card-x py-card-y`, `font-card`, label `text-caption text-muted`, value `text-amount font-bold text-ink`. **Inferred, not measured:** the card's size, the 4px label→value gap, the 16px icon gap and the icon slot. Check against a real stat-card frame before relying on it.
 - **Sidebar** and **TopBar** (*PL-5*): see [sidebar.md](sidebar.md) and [topbar.md](topbar.md).
 - **CreditCard, SectionHeader, RecentTransactions, QuickTransfer, ChartPlaceholder** (*PL-6*): see [my-cards.md](my-cards.md), [recent-transaction.md](recent-transaction.md), [quick-transfer.md](quick-transfer.md) and [overview-charts.md](overview-charts.md).
+- **Tabs, TransactionTable, TransactionList, Amount, DirectionIcon, DownloadButton, Pagination** (*PL-7*): see [transactions-table.md](transactions-table.md) and [pagination.md](pagination.md).
 - **Assets** (chip PNGs, card-network SVGs) were **not** downloaded. PL-6 uses **simplified stand-ins** (`CardChip.tsx`, `CardNetworkLogo.tsx`), not the original assets.
 
 ## Not in this frame (to fetch later if needed)

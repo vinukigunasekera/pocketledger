@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router'
 import type { NavItem } from '../navigation.ts'
 import logo from '../assets/topbar/logo.png'
-import NavIcon from './NavIcon.tsx'
+import IconMask from './IconMask.tsx'
 
 type SidebarProps = {
   items: NavItem[]
@@ -42,7 +42,7 @@ export default function Sidebar({ items, onNavigate }: SidebarProps) {
                   ].join(' ')
                 }
               >
-                <NavIcon pieces={item.icon} />
+                <IconMask pieces={item.icon} />
                 {item.label}
               </NavLink>
             </li>

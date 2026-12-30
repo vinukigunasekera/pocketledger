@@ -1,4 +1,4 @@
-import type { IconPiece } from './components/NavIcon.tsx'
+import type { IconPiece } from './components/IconMask.tsx'
 import creditCard from './assets/sidebar/credit-card.svg'
 import home from './assets/sidebar/home.svg'
 import investment from './assets/sidebar/investment.svg'

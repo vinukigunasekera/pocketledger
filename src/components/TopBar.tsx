@@ -4,6 +4,7 @@ import avatar from '../assets/topbar/avatar.jpg'
 import notificationButton from '../assets/topbar/notification-button.svg'
 import search from '../assets/topbar/search.svg'
 import settingsButton from '../assets/topbar/settings-button.svg'
+import { focusRing } from './focusRing.ts'
 
 type TopBarProps = {
   title: string
@@ -11,9 +12,6 @@ type TopBarProps = {
   onMenuClick: () => void
   menuButtonRef?: Ref<HTMLButtonElement>
 }
-
-const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
 export default function TopBar({
   title,
@@ -47,11 +45,12 @@ export default function TopBar({
         </svg>
       </button>
 
-      <h1 className="min-w-0 truncate text-heading font-semibold text-ink md:text-title">
+      <h1 className="min-w-0 truncate lg:shrink-0 text-heading font-semibold text-ink md:text-title">
         {title}
       </h1>
 
-      <div className="ml-auto flex shrink-0 items-center">
+      {/* From 1024px the search box gives up width before the title is cut off */}
+      <div className="ml-auto flex shrink-0 items-center lg:min-w-0 lg:shrink">
         <label className="hidden h-[50px] w-[255px] items-center gap-[15px] rounded-full bg-surface pr-5 pl-[25px] focus-within:outline-2 focus-within:outline-primary lg:flex">
           <span className="sr-only">Search</span>
           <span

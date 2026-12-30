@@ -32,8 +32,10 @@ Only if step 2 found nothing:
 
 1. If the user said "no Figma calls", **don't fetch**. Build from the nearest notes in the cache,
    and list every value you had to infer as a gap (step 9). Don't guess silently.
-2. Read `docs/design/figma-usage.md` and tell the user how many calls you'll use (normally 2:
-   `create_session` + `get_design_context`) and what the running total will be. Wait for an OK.
+2. Read `docs/design/figma-usage.md` and tell the user how many calls you'll use (normally 1
+   per frame: `get_design_context`) and what the running total will be. Wait for an OK.
+   `create_session` is optional: `get_design_context` works without a `sessionId` (checked in
+   PL-7). Skip it to save a call.
 3. Load the plugin skill `figma:figma-design-to-code` (it's required before `get_design_context`).
 4. Fetch the **node only**, never the whole page. Treat the returned code as a reference to adapt
    to our stack, not as code to paste.

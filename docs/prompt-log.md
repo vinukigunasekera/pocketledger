@@ -103,3 +103,27 @@ Template for each entry:
 
 - **Result:** Worked, 0 Figma calls, no new tokens or hex values. Root cause: `menuOpen` stayed `true` at desktop width, where the drawer was only hidden. One added line in `src/App.tsx` resets it. The stale state also moved focus into the reopened drawer (fixed), and Escape couldn't clear it at desktop width (now nothing to clear). There is no scroll lock, so nothing could get stuck. Playwright (scratch folder, not the project) reproduced the bug before the fix; after it, the menu stays closed for 375 → 1024 → 375, 767 → 768 → 767 and a 600×960 rotation, and one click opens it again. Escape, overlay and link click still close it. lint/build/format:check/check:hex pass. Known gaps, not fixed: the page scrolls behind the open drawer, Tab can reach the top bar behind the overlay, and focus on a sidebar link is lost when the window narrows.
 - **Next time I'll change:** Ask for a resize test with the menu open in tickets that have a mobile menu, not only checks at fixed widths.
+- **Ticket:** PL-7: Build the Transactions page
+- **Prompt (verbatim, frame links shortened to node IDs):**
+
+  ```text
+  Read ticket PL-7 below. Plan only first. Use the figma-to-component skill.
+
+  PL-7: Build the Transactions page.
+  Acceptance criteria:
+  - Table columns and styling match the design; amounts are coloured by sign.
+  - Tabs (All, Income, Expense) filter the static data; pagination UI is present (it can be static).
+  - On mobile, the table either scrolls horizontally or becomes a card list.
+  - Reuses existing components and tokens, with no duplicated styles.
+
+  Frames: Table: 150:516. Pagination: 105:426.
+  Budget: 2 Figma calls total. Cache and log them. Tell me what existing components you'll reuse. For mobile, give pros and cons of horizontal scroll vs card list and recommend one.
+  ```
+
+  Answers during planning: card list on mobile; amounts reuse `success` / `danger`. Changes the user asked for before "go": use the user's own tab measurements (0 calls); check existing tokens before adding `navy`, and justify it; keep SVG hex values out, with `currentColor` where possible; take before screenshots of Overview at 375 and 1440px.
+- **Result:** Worked, within budget: 2 Figma calls (total 11). Skipping `create_session` works, so the earlier notes that call it required are wrong. One new token (`navy`). lint/build/format:check/check:hex pass. Playwright (scratch folder) at 1440, 1366, 1280, 1279, 1024, 768, 640, 375 and 320px: nothing scrolls sideways, and at 1440px the card (1110 × 397), columns, rows and Download buttons have the design's sizes. The tabs show 5 / 2 / 3 rows by mouse and keyboard. Overview had 0 changed pixels at 375 and 1440px after the refactor (shared `Amount` and `focusRing`, size prop on `NavIcon`). Known gaps: tab spacing is inferred, the card list isn't from a mobile frame, pagination and Download are visual only, and the green amounts have low contrast.
+- **Follow-up (before the commit):** "Review your changes against the acceptance criteria of PL-7. List anything missing, risky, or that you're unsure about. Be critical." Then: "Yes, fix 1 to 3: long descriptions wrap, SectionHeader imports the shared focusRing, and high-contrast (forced-colors) styles for the tabs, arrows, chevrons and current-page marker. […] Fix 6 if it's a small change in the top bar title. […] Fix 5 in one simple way: Previous looks and acts disabled on page 1 […] and Download says it's not available yet. Leave 4 and 7 as known gaps. Do the NavIcon rename as its own separate step […]"
+- **Follow-up result:** Worked, 0 Figma calls. The review found what the first checks had missed: the long-description overflow, the high-contrast problems, and a wrong claim that the focus ring was "in one file". It also recorded that the agent had tried to start coding before "go" (see agent-mistakes.md). All were fixed, plus the page title that was cut off at 1024px: the search box now narrows first. Five system-colour tokens were added for high-contrast mode, with no hex values. The rename to `IconMask` is a separate step. Known gaps left on purpose: the low contrast of the design's amount and tab colours, and small touch targets (tabs 31px tall, page numbers 30px wide on phones).
+- **Follow-up 2 (before the commit):** "Before committing, implement the clickable pagination: page numbers move the highlight and aria-current="page", Previous and Next are disabled (aria-disabled) only at the ends, the page resets to 1 when the tab changes, and the rows stay unchanged. Real <button> elements, keyboard access and the focus ring kept, forced-colors styling kept. […] Then make two commits […]"
+- **Follow-up 2 result:** Worked, 0 Figma calls, no new tokens. The current page is state in `Transactions.tsx`, and `Pagination` reports clicks through `onPageChange`. The page count (4) is still the design's number, not worked out from the data. Playwright checks at 1440, 1280, 1024 and 375px pass, and Overview still has 0 changed pixels.
+- **Next time I'll change:** Check that the frames cover everything in the acceptance criteria; the tabs were in neither. Include the mobile frame if there is one.

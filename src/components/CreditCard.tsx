@@ -33,7 +33,10 @@ const variants: Record<CreditCardVariant, VariantStyles> = {
   },
 }
 
-/** 235px high by default; `max-sm:` styles fit the contents into the 265 × 170px mobile card. */
+/**
+ * 235px high by default; `max-sm:` styles fit the contents into the 265 × 170px mobile card.
+ * Under 292px wide (`@max-[292px]:`, at any screen size) the number and columns get smaller to fit.
+ */
 export default function CreditCard({ card, variant }: CreditCardProps) {
   const styles = variants[variant]
   const label = `text-caption ${styles.label}`
@@ -41,7 +44,7 @@ export default function CreditCard({ card, variant }: CreditCardProps) {
   return (
     <article
       aria-label={`Card ending in ${card.maskedNumber.slice(-4)}`}
-      className={`flex h-[235px] flex-col overflow-hidden max-sm:h-[170px] rounded-card font-card ${styles.card}`}
+      className={`@container flex h-[235px] flex-col overflow-hidden max-sm:h-[170px] rounded-card font-card ${styles.card}`}
     >
       <div className="flex-1 px-card-x pt-card-y max-sm:px-5 max-sm:pt-4.5">
         <div className="flex h-[67px] items-start justify-between max-sm:h-[53px]">
@@ -55,7 +58,7 @@ export default function CreditCard({ card, variant }: CreditCardProps) {
             <CardChip />
           </span>
         </div>
-        <dl className="grid grid-cols-[157px_1fr] max-sm:grid-cols-[135px_1fr]">
+        <dl className="grid grid-cols-[157px_1fr] @max-[292px]:grid-cols-[135px_1fr]">
           <div className="min-w-0 pr-2">
             <dt className={`uppercase ${label}`}>Card holder</dt>
             <dd className="truncate text-body font-bold">{card.holder}</dd>
@@ -69,7 +72,7 @@ export default function CreditCard({ card, variant }: CreditCardProps) {
       <div
         className={`flex h-[70px] shrink-0 items-center justify-between gap-2 px-card-x max-sm:h-[50px] max-sm:px-5 ${styles.footer}`}
       >
-        <p className="text-heading font-bold whitespace-nowrap max-sm:text-link">
+        <p className="text-heading font-bold whitespace-nowrap @max-[292px]:text-link">
           {card.maskedNumber}
         </p>
         <span className={styles.logo}>

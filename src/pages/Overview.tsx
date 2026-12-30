@@ -11,19 +11,22 @@ import { overview } from '../data/overview.ts'
 const row = 'grid gap-x-card-gap gap-y-section-gap'
 
 // Below 1024px the cards are one swipeable row that runs to the screen edges, so the next card
-// peeks in (the negative margins cancel <main>'s padding). The scrollbar is hidden, as in the design. From 1024px they are a two-column grid.
+// peeks in (the negative margins cancel <main>'s padding). The scrollbar is hidden, as in the
+// design. From 1024px they are a two-column grid, capped at the design's 350px per card until the
+// page itself gets columns at 1280px.
 const cardRow =
-  '-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 max-lg:[scrollbar-width:none] max-lg:[&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:gap-card-gap md:-mx-10 md:scroll-px-10 md:px-10 lg:mx-0 lg:grid lg:snap-none lg:grid-cols-2 lg:overflow-visible lg:px-0'
+  '-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 max-lg:[scrollbar-width:none] max-lg:[&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:gap-card-gap md:-mx-10 md:scroll-px-10 md:px-10 lg:mx-0 lg:grid lg:snap-none lg:grid-cols-[repeat(2,minmax(0,350px))] lg:overflow-visible lg:px-0 xl:grid-cols-2'
 
 export default function Overview() {
   const cardsHeadingId = useId()
   const { myCards } = overview
 
-  // Column ratios are the design's widths at 1440px; below that the sections stack.
+  // From 1440px the column ratios are the design's widths. From 1280px one column is fixed so its
+  // content fits (345px = the longest transaction row) and the other flexes. Below that, they stack.
   return (
     <div className="flex flex-col gap-section-gap">
       <div
-        className={`${row} wide:grid-cols-[minmax(0,730fr)_minmax(0,350fr)]`}
+        className={`${row} xl:grid-cols-[minmax(0,1fr)_345px] wide:grid-cols-[minmax(0,730fr)_minmax(0,350fr)]`}
       >
         <section aria-labelledby={cardsHeadingId} className="min-w-0">
           <SectionHeader
@@ -31,7 +34,7 @@ export default function Overview() {
             title={myCards.title}
             link={myCards.link}
           />
-          <div className={cardRow}>
+          <div role="group" aria-label={myCards.rowLabel} className={cardRow}>
             {myCards.cards.map(({ id, variant, ...card }) => (
               <div
                 key={id}
@@ -47,7 +50,7 @@ export default function Overview() {
         <ChartPlaceholder {...overview.expenseStatistics} />
       </div>
       <div
-        className={`${row} wide:grid-cols-[minmax(0,445fr)_minmax(0,635fr)]`}
+        className={`${row} xl:grid-cols-[445px_minmax(0,1fr)] wide:grid-cols-[minmax(0,445fr)_minmax(0,635fr)]`}
       >
         <QuickTransfer {...overview.quickTransfer} />
         <ChartPlaceholder {...overview.balanceHistory} />

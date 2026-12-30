@@ -28,7 +28,7 @@ Full list in [tokens.md](tokens.md). Used here: `ink`, `muted`, `divider`, `whit
 - Cards sit in one horizontal row that scrolls sideways. The first is almost fully visible and the second peeks in from the right edge.
 - Card 265 × 170px, 20px gap.
 
-**Chosen by the agent to make 265 × 170px work, not Figma measurements.** The desktop contents need about 292 × 209px. `CreditCard` applies these as `max-sm:` styles only:
+**Chosen by the agent to make 265 × 170px work, not Figma measurements.** The desktop contents need about 292 × 209px. `CreditCard` applies these as `max-sm:` styles, except the number text and "Card holder" column, which follow the card's own width (see "Laptops" below):
 
 | Part                   | From 640px | Below 640px        |
 | ---------------------- | ---------- | ------------------ |
@@ -40,6 +40,19 @@ Full list in [tokens.md](tokens.md). Used here: `ink`, `muted`, `divider`, `whit
 | Bottom strip height    | 70px       | 50px               |
 
 From 640 to 1023px the row also scrolls, with the desktop card (350 × 235px, 30px gap). That range is **not from Figma** either. From 1024px the cards are a two-column grid.
+
+## Laptops (1024 to 1439px)
+
+**All of this was chosen by the agent. None of it is a Figma measurement**, because no laptop frame is cached.
+
+- **1280px breakpoint** (Tailwind's `xl`): the page's columns start here. My Cards takes the flexible column.
+- **345px column** for Recent Transactions and Expense Statistics: the longest transaction row needs about 343px.
+- **292px threshold**: a card narrower than this can't fit the 22px number and the logo, so a container query in `CreditCard` switches to the mobile number size (17px) and "Card holder" column (135px). The card stays 235px high.
+- **350px cap** from 1024 to 1279px, where the page is still one column (asked for by the user; 350px is the design's card width).
+
+## Accessible name
+
+- The row has `role="group"` and the label **"Credit cards"** (`rowLabel` in `src/data/overview.ts`). The wording is the **agent's choice, not from Figma**.
 
 ## PL-6 build notes (not from Figma)
 

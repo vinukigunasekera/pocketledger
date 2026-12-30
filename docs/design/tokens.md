@@ -122,7 +122,14 @@ None in node 126:99. The white card is separated only by a 1px `#dfeaf2` border.
 
 | Token               | Utility | Value          | Used for                                                       |
 | ------------------- | ------- | -------------- | -------------------------------------------------------------- |
-| `--breakpoint-wide` | `wide:` | 90rem (1440px) | *PL-6* Overview's two-column rows; sections stack below this (**not from Figma**: only the 1440px frames are cached). A mobile design also exists; for My Cards see [my-cards.md](my-cards.md). |
+| `--breakpoint-wide` | `wide:` | 90rem (1440px) | *PL-6* Overview's columns in the design's proportions. A mobile design also exists; for My Cards see [my-cards.md](my-cards.md). |
+
+*PL-6, not tokenised.* These are **agent choices, not Figma measurements** (only the 1440px frames are cached):
+
+- **1280px breakpoint** (Tailwind's default `xl:`): Overview's columns start here, and the sections stack below it.
+- **345px column** for Recent Transactions / Expense Statistics from 1280 to 1439px. Quick Transfer stays at the design's 445px in that range.
+- **292px threshold** (`@max-[292px]:` container query): narrower credit cards use a smaller number.
+- **"Credit cards" label**: the accessible name of the My Cards row.
 
 ## Components seen (notes for later tickets)
 

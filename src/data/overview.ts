@@ -56,7 +56,13 @@ export type ChartPlaceholderData = {
 }
 
 export type OverviewData = {
-  myCards: { title: string; link: SectionLink; cards: CreditCardData[] }
+  myCards: {
+    title: string
+    link: SectionLink
+    /** Accessible name of the row of cards, which takes keyboard focus when it scrolls. */
+    rowLabel: string
+    cards: CreditCardData[]
+  }
   recentTransactions: { title: string; transactions: Transaction[] }
   quickTransfer: {
     title: string
@@ -76,6 +82,7 @@ export const overview: OverviewData = {
   myCards: {
     title: 'My Cards',
     link: { label: 'See All', path: '/credit-cards' },
+    rowLabel: 'Credit cards',
     cards: [
       {
         id: 'card-1',

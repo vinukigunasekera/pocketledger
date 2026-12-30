@@ -81,3 +81,25 @@ Template for each entry:
 - **Follow-up 3 (after the first three commits):** "Review your changes against the acceptance criteria of PL-6. […] Be critical." Then: "plan the laptop layout and accessible name fixes. […] Propose a lower breakpoint with a minimum width for the transactions column […] Give the My Cards scroll row a role and label so screen readers can identify it." Then: "go, cap the cards. Limit the credit cards to 350px in the 1024 to 1279px range, and keep everything else in your plan."
 - **Follow-up 3 result:** Worked, 0 Figma calls, no new tokens or hex values. The first self-review missed both issues: columns started only at 1440px, so laptops got one stacked column, and the scrollable row had no accessible name. Columns now start at 1280px with a fixed 345px transactions column, cards are capped at 350px from 1024 to 1279px, and the row is a labelled group. The breakpoint, column width, 292px threshold and label wording are agent choices, not Figma values.
 - **Next time I'll change:** Name the laptop widths to support in the ticket. Put the mobile frame, or its measurements, in the ticket. Save every visible text value when caching a frame: the My Cards summary had only the balance. Include the chart frames, or their sizes, in the ticket.
+
+- **Ticket:** PL-5a (PL-5 bug fix): Mobile menu reopens after a resize
+- **Prompt (verbatim):**
+
+  ```text
+  Bug in the app shell (PL-5): the mobile menu reopens by itself after the window is resized.
+
+  Steps to reproduce:
+  1. Open the app at 375px wide and open the menu.
+  2. Without closing it, widen the window to 1024px (or rotate a tablet to landscape).
+  3. Narrow the window back to 375px.
+
+  Actual: the drawer and overlay come back open without any click.
+  Expected: the menu stays closed until the menu button is selected again. This breaks the PL-5 criterion "Below 768px the sidebar collapses behind a menu button".
+
+  Read CLAUDE.md first. Find the root cause and describe your planned fix and which files you'd change before changing anything. Don't change anything until I say go. Don't use Figma and make no Figma calls. Don't add new hex values or tokens. Also check whether the same stale state affects focus, the Escape key or page scrolling being locked while the drawer is open, and tell me what you find.
+
+  When I say go: add this to docs/agent-mistakes.md and docs/prompt-log.md, and don't commit yet.
+  ```
+
+- **Result:** Worked, 0 Figma calls, no new tokens or hex values. Root cause: `menuOpen` stayed `true` at desktop width, where the drawer was only hidden. One added line in `src/App.tsx` resets it. The stale state also moved focus into the reopened drawer (fixed), and Escape couldn't clear it at desktop width (now nothing to clear). There is no scroll lock, so nothing could get stuck. Playwright (scratch folder, not the project) reproduced the bug before the fix; after it, the menu stays closed for 375 → 1024 → 375, 767 → 768 → 767 and a 600×960 rotation, and one click opens it again. Escape, overlay and link click still close it. lint/build/format:check/check:hex pass. Known gaps, not fixed: the page scrolls behind the open drawer, Tab can reach the top bar behind the overlay, and focus on a sidebar link is lost when the window narrows.
+- **Next time I'll change:** Ask for a resize test with the menu open in tickets that have a mobile menu, not only checks at fixed widths.

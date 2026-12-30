@@ -11,9 +11,9 @@ import { overview } from '../data/overview.ts'
 const row = 'grid gap-x-card-gap gap-y-section-gap'
 
 // Below 1024px the cards are one swipeable row that runs to the screen edges, so the next card
-// peeks in (the negative margins cancel <main>'s padding). From 1024px they are a two-column grid.
+// peeks in (the negative margins cancel <main>'s padding). The scrollbar is hidden, as in the design. From 1024px they are a two-column grid.
 const cardRow =
-  '-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:gap-card-gap md:-mx-10 md:scroll-px-10 md:px-10 lg:mx-0 lg:grid lg:snap-none lg:grid-cols-2 lg:overflow-visible lg:px-0'
+  '-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 max-lg:[scrollbar-width:none] max-lg:[&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:gap-card-gap md:-mx-10 md:scroll-px-10 md:px-10 lg:mx-0 lg:grid lg:snap-none lg:grid-cols-2 lg:overflow-visible lg:px-0'
 
 export default function Overview() {
   const cardsHeadingId = useId()

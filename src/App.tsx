@@ -32,6 +32,8 @@ export default function App() {
   const isDesktop = useIsDesktop()
   const [menuOpen, setMenuOpen] = useState(false)
   const drawerOpen = menuOpen && !isDesktop
+  // Forget the open menu at desktop width, so it doesn't reopen when the window narrows again.
+  if (isDesktop && menuOpen) setMenuOpen(false)
   const drawerRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const wasOpen = useRef(false)
